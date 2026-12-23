@@ -7,264 +7,86 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
     background: linear-gradient(135deg, #0B3B46 0%, #145A68 100%);
-    color: #ffffff;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    color: #fff; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
   }
-
-  /* VAPOR TOP BAR */
   .topbar {
-    background: rgba(7, 36, 43, 0.9);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    border-bottom: 1px solid rgba(255,255,255,0.15);
+    background: rgba(7, 36, 43, 0.9); padding: 12px 24px;
+    display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.15);
   }
   .logo-badge {
-    width: 34px;
-    height: 34px;
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 34px; height: 34px; border: 2px solid #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
   }
-  .brand-name {
-    font-weight: 800;
-    letter-spacing: 2px;
-    font-size: 18px;
-  }
-  .nav-tabs {
-    margin-left: 30px;
-    display: flex;
-    gap: 20px;
-    font-size: 13px;
-    opacity: 0.8;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .nav-tabs span.active {
-    opacity: 1;
-    border-bottom: 2px solid #76ff03;
-    padding-bottom: 4px;
-  }
-
-  /* MAIN LAYOUT */
-  .main {
-    display: flex;
-    flex: 1;
-  }
-  .sidebar {
-    width: 250px;
-    background: rgba(6, 28, 34, 0.75);
-    border-right: 1px solid rgba(255,255,255,0.1);
-    padding: 16px;
-  }
-  .sidebar h3 {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    opacity: 0.6;
-    margin-bottom: 12px;
-  }
-  .game-item {
-    padding: 10px 12px;
-    border-radius: 4px;
-    font-size: 14px;
-    margin-bottom: 6px;
-    opacity: 0.65;
-    cursor: default;
-  }
-  .game-item.selected {
-    background: rgba(255,255,255,0.15);
-    opacity: 1;
-    font-weight: 600;
-    border-left: 3px solid #76ff03;
-  }
-
-  /* STORE / LIBRARY CONTENT */
-  .content {
-    flex: 1;
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
+  .brand-name { font-weight: 800; letter-spacing: 2px; font-size: 18px; }
+  .nav-tabs { margin-left: 30px; display: flex; gap: 20px; font-size: 13px; opacity: 0.8; text-transform: uppercase; }
+  .nav-tabs span.active { opacity: 1; border-bottom: 2px solid #76ff03; padding-bottom: 4px; }
+  .main { display: flex; flex: 1; }
+  .sidebar { width: 250px; background: rgba(6, 28, 34, 0.75); border-right: 1px solid rgba(255,255,255,0.1); padding: 16px; }
+  .sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; margin-bottom: 12px; }
+  .game-item { padding: 10px 12px; border-radius: 4px; font-size: 14px; margin-bottom: 6px; opacity: 0.65; }
+  .game-item.selected { background: rgba(255,255,255,0.15); opacity: 1; font-weight: 600; border-left: 3px solid #76ff03; }
+  .content { flex: 1; padding: 36px; display: flex; flex-direction: column; gap: 24px; }
   .banner {
     background: linear-gradient(90deg, #1b6b7a 0%, #238699 100%);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px;
-    padding: 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 32px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .banner-info h1 {
-    font-size: 32px;
-    margin-bottom: 8px;
-  }
-  .banner-info p {
-    opacity: 0.85;
-    font-size: 15px;
-    max-width: 520px;
-  }
-  .mop-icon {
-    font-size: 64px;
-    background: rgba(255,255,255,0.12);
-    padding: 20px;
-    border-radius: 12px;
-  }
-  .launch-bar {
-    background: rgba(6, 28, 34, 0.6);
-    padding: 18px 24px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
+  .banner-info h1 { font-size: 32px; margin-bottom: 8px; }
+  .banner-info p { opacity: 0.85; font-size: 15px; max-width: 520px; }
+  .mop-icon { font-size: 64px; background: rgba(255,255,255,0.12); padding: 20px; border-radius: 12px; }
+  .launch-bar { background: rgba(6, 28, 34, 0.6); padding: 18px 24px; border-radius: 6px; display: flex; align-items: center; gap: 24px; }
   .launch-btn {
-    background: #76ff03;
-    color: #061c22;
-    border: none;
-    padding: 14px 36px;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: transform 0.1s;
+    background: #76ff03; color: #061c22; border: none; padding: 14px 36px;
+    font-size: 16px; font-weight: 800; letter-spacing: 1px; border-radius: 4px; cursor: pointer;
   }
-  .launch-btn:hover { background: #8cff29; transform: scale(1.02); }
+  .launch-btn:hover { background: #8cff29; }
   .stats { font-size: 13px; opacity: 0.75; }
-
-  /* LOADING MODAL */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.75);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center; z-index: 10;
   }
   .modal-box {
-    background: #0d434f;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 32px 48px;
-    border-radius: 6px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+    background: #0d434f; border: 1px solid rgba(255,255,255,0.25); padding: 32px 48px;
+    border-radius: 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
   }
-
-  /* 1-FRAME SUBLIMINAL FLASH */
   .subliminal-flash {
-    position: fixed;
-    inset: 0;
-    background: #ffffff;
-    color: #000000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 48px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    z-index: 20;
-    text-align: center;
-    padding: 20px;
+    position: fixed; inset: 0; background: #fff; color: #000; display: none;
+    align-items: center; justify-content: center; font-family: 'Courier New', monospace;
+    font-size: 48px; font-weight: 900; letter-spacing: 4px; z-index: 20; text-align: center; padding: 20px;
   }
-
-  /* CORRUPTED MALL INTRANET (STAGE 2) */
   .intranet-screen {
-    position: fixed;
-    inset: 0;
-    background: #050505;
-    color: #33ff33;
-    font-family: 'Courier New', Courier, monospace;
-    display: none;
-    flex-direction: column;
-    padding: 32px;
-    z-index: 30;
-    overflow-y: auto;
+    position: fixed; inset: 0; background: #050505; color: #33ff33;
+    font-family: 'Courier New', monospace; display: none; flex-direction: column; padding: 32px; z-index: 30;
   }
   .narrator-msg {
-    color: #ff3b3b;
-    margin-bottom: 24px;
-    font-size: 15px;
-    line-height: 1.5;
-    border-left: 3px solid #ff3b3b;
-    padding-left: 14px;
+    color: #ff3b3b; margin-bottom: 24px; font-size: 15px; line-height: 1.5;
+    border-left: 3px solid #ff3b3b; padding-left: 14px;
   }
-  .terminal-box {
-    border: 1px solid #33ff33;
-    padding: 24px;
-    max-width: 720px;
-    background: #0a0f0a;
-  }
+  .terminal-box { border: 1px solid #33ff33; padding: 24px; max-width: 720px; background: #0a0f0a; }
   .terminal-box h2 { margin-bottom: 12px; font-size: 20px; }
   .terminal-box p { font-size: 14px; line-height: 1.6; margin-bottom: 16px; color: #b8ffb8; }
-  .search-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 16px;
-  }
+  .search-row { display: flex; gap: 10px; margin-top: 16px; }
   input[type="text"] {
-    flex: 1;
-    background: #000;
-    border: 1px solid #33ff33;
-    color: #33ff33;
-    padding: 10px 14px;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 15px;
-    outline: none;
+    flex: 1; background: #000; border: 1px solid #33ff33; color: #33ff33;
+    padding: 10px 14px; font-family: 'Courier New', monospace; font-size: 15px; outline: none;
   }
-  .term-btn {
-    background: #33ff33;
-    color: #000;
-    border: none;
-    padding: 10px 18px;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  #searchOutput {
-    margin-top: 16px;
-    min-height: 24px;
-    font-size: 14px;
-  }
-  .warning-text { color: #ff3b3b; font-weight: bold; }
+  .term-btn { background: #33ff33; color: #000; border: none; padding: 10px 18px; font-family: 'Courier New', monospace; font-weight: bold; cursor: pointer; }
+  #searchOutput { margin-top: 16px; min-height: 24px; font-size: 14px; }
 </style>
 </head>
 <body>
-
-  <!-- VAPOR CLIENT UI -->
   <div class="topbar">
     <div class="logo-badge">
-      <!-- White Tea Kettle + Diagonal Slash SVG -->
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
-        <path d="M6 16h11l-1.5-7h-8L6 16z" fill="#ffffff"/>
-        <path d="M9 9V7a3 3 0 0 1 6 0v2"/>
-        <path d="M16.5 12L20 9"/>
-        <line x1="3" y1="3" x2="21" y2="21" stroke="#ffffff" stroke-width="2.5"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+        <path d="M6 16h11l-1.5-7h-8L6 16z" fill="#fff"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M16.5 12L20 9"/>
+        <line x1="3" y1="3" x2="21" y2="21" stroke="#fff" stroke-width="2.5"/>
       </svg>
     </div>
     <div class="brand-name">VAPOR™</div>
-    <div class="nav-tabs">
-      <span>Store</span>
-      <span class="active">Library</span>
-      <span>Community</span>
-    </div>
+    <div class="nav-tabs"><span>Store</span><span class="active">Library</span><span>Community</span></div>
   </div>
-
   <div class="main">
     <div class="sidebar">
       <h3>Installed Software (4)</h3>
@@ -273,7 +95,6 @@
       <div class="game-item">Paint Watcher Pro</div>
       <div class="game-item selected">Third Shift: Maintenance Simulator</div>
     </div>
-
     <div class="content">
       <div class="banner">
         <div class="banner-info">
@@ -282,48 +103,30 @@
         </div>
         <div class="mop-icon">🪣🧹</div>
       </div>
-
       <div class="launch-bar">
         <button class="launch-btn" onclick="startLaunch()">▶ LAUNCH</button>
-        <div class="stats">
-          <div>PLAY TIME: <strong>0.0 hrs played</strong></div>
-          <div>STATUS: Ready for shift</div>
-        </div>
+        <div class="stats"><div>PLAY TIME: <strong>0.0 hrs played</strong></div><div>STATUS: Ready for shift</div></div>
       </div>
     </div>
   </div>
-
-  <!-- LOADING MODAL -->
   <div class="modal-overlay" id="loadingModal">
     <div class="modal-box">
       <div class="logo-badge" style="width:48px; height:48px;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
-          <path d="M6 16h11l-1.5-7h-8L6 16z" fill="#ffffff"/>
-          <path d="M9 9V7a3 3 0 0 1 6 0v2"/>
-          <path d="M16.5 12L20 9"/>
-          <line x1="3" y1="3" x2="21" y2="21" stroke="#ffffff" stroke-width="2.5"/>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <path d="M6 16h11l-1.5-7h-8L6 16z" fill="#fff"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M16.5 12L20 9"/>
+          <line x1="3" y1="3" x2="21" y2="21" stroke="#fff" stroke-width="2.5"/>
         </svg>
       </div>
       <div style="font-size:18px; letter-spacing:1px;">Loading game...</div>
     </div>
   </div>
-
-  <!-- 1-FRAME SUBLIMINAL FLASH -->
-  <div class="subliminal-flash" id="flashScreen">
-    GET AWAY THEY CAN SEE YOU
-  </div>
-
-  <!-- CORRUPTED MALL INTRANET -->
+  <div class="subliminal-flash" id="flashScreen">GET AWAY THEY CAN SEE YOU</div>
   <div class="intranet-screen" id="intranetScreen">
-    <div class="narrator-msg">
-      &gt; "I'm tired of pretending to have this be a boring simulator game. You probably weren't fooled if you're clever. The real name is STILL TYPING… Did I mention you're screwed?"
-    </div>
-
+    <div class="narrator-msg">&gt; "I'm tired of pretending to have this be a boring simulator game. You probably weren't fooled if you're clever. The real name is STILL TYPING… Did I mention you're screwed?"</div>
     <div class="terminal-box">
       <h2>[MEGAMALL INTERNAL INTRANET — 02:10 AM]</h2>
       <p>ALERT: Main shutter offline. Airborne chemical breach detected in Food Court hub. Industrial respirator masks mandatory.</p>
       <p>Use the directory search below to query store wings, incident logs, or security overrides.</p>
-
       <div class="search-row">
         <input type="text" id="searchInput" placeholder="Search Mall Intranet..." onkeydown="if(event.key==='Enter') runSearch()">
         <button class="term-btn" onclick="runSearch()">SEARCH</button>
@@ -331,64 +134,50 @@
       <div id="searchOutput"></div>
     </div>
   </div>
-
-  <!-- CLUE #1: Check the repository files or commit history for ARCHIVE/INCIDENT_LOGS -->
-
+  <!-- CLUE #1: Check the repository files for ARCHIVE/INCIDENT_LOGS -->
   <script>
     function startLaunch() {
       const modal = document.getElementById('loadingModal');
       const flash = document.getElementById('flashScreen');
       const intranet = document.getElementById('intranetScreen');
-
       modal.style.display = 'flex';
-
-      // Wait 2 seconds, trigger subliminal flash, then open Mall Intranet
       setTimeout(() => {
         modal.style.display = 'none';
         flash.style.display = 'flex';
-
-        setTimeout(() => {
-          flash.style.display = 'none';
-          intranet.style.display = 'flex';
-        }, 90); // Brief flash so players can catch/clip it
+        setTimeout(() => { flash.style.display = 'none'; intranet.style.display = 'flex'; }, 90);
       }, 2000);
     }
-
     function runSearch() {
       const input = document.getElementById('searchInput');
       const output = document.getElementById('searchOutput');
       const raw = input.value.trim().toLowerCase();
-
       if (!raw) return;
-
-      // Anti-cheat & backseating keywords from GDD
       const cheatWords = ['cheat', 'codes', 'walkthrough', 'strategy guide', 'how to beat', 'pin'];
-Use code with caution.
-const chatWords = ['chat help', 'twitch', 'stream', 'what do i do'];
-if (cheatWords.some(w => raw.includes(w))) {
-input.disabled = true;
-input.value = '';
-output.innerHTML = 'Triangulating signal...';
-setTimeout(() => {
-input.value = 'i know you tried to cheat';
-output.innerHTML = '> WING TRIANGULATION PINGED. STOP LOOKING FOR SHORTCUTS.';
-setTimeout(() => { input.disabled = false; }, 1500);
-}, 700);
-return;
-}
-if (chatWords.some(w => raw.includes(w))) {
-input.value = '';
-output.innerHTML = '> asking your chat won't save you. they're not trapped in here with it.';
-return;
-}
-// Legitimate ARG search terms
-if (raw.includes('food court') || raw.includes('pit')) {
-output.innerHTML = '> FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
-} else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
-output.innerHTML = '> ERROR: Local directory /ARCHIVE/INCIDENT_LOGS is empty. Check external source repository.';
-} else if (raw.includes('mask') || raw.includes('gas')) {
-output.innerHTML = '> WARNING: Black industrial gas mask mandatory. Note found on wall: "DON'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
-} else {
-output.innerHTML = &gt; 0 results found for "${raw}". Try searching: food court, mask, or incident logs.;
-}
-}
+      const chatWords = ['chat help', 'twitch', 'stream', 'what do i do'];
+      if (cheatWords.some(w => raw.includes(w))) {
+        input.disabled = true; input.value = ''; output.innerHTML = 'Triangulating signal...';
+        setTimeout(() => {
+          input.value = 'i know you tried to cheat';
+          output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; WING TRIANGULATION PINGED. STOP LOOKING FOR SHORTCUTS.</span>';
+          setTimeout(() => { input.disabled = false; }, 1500);
+        }, 700);
+        return;
+      }
+      if (chatWords.some(w => raw.includes(w))) {
+        input.value = '';
+        output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; asking your chat won\'t save you. they\'re not trapped in here with it.</span>';
+        return;
+      }
+      if (raw.includes('food court') || raw.includes('pit')) {
+        output.innerHTML = '&gt; FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
+      } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
+        output.innerHTML = '&gt; ERROR: Local directory /ARCHIVE/INCIDENT_LOGS is empty. Check external source repository.';
+      } else if (raw.includes('mask') || raw.includes('gas')) {
+        output.innerHTML = '&gt; WARNING: Black industrial gas mask mandatory. Note found on wall: "DON\'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
+      } else {
+        output.innerHTML = `&gt; 0 results found for "${raw}". Try searching: food court, mask, or incident logs.`;
+      }
+    }
+  </script>
+</body>
+</html>
