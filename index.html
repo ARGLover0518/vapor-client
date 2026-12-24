@@ -186,7 +186,35 @@
         output.innerHTML = '&gt; [MAINTENANCE MEMO]: Concrete tunnels jam all radio/VoIP signals. Keep portable chargers above 15% to prevent beam flicker.';
           } else {
         output.innerHTML = `&gt; 0 results found for "${raw}". Try searching: food court, mask, or incident logs.`;
+           const easterEggs = [
+        { keys: ['drywall', 'paint', 'forklift'], msg: '> Oh, so you actually wanted to watch paint dry? Too bad. Focus on the terminal.' },
+        { keys: ['giffany', 'bill', 'cipher'], msg: '> Wrong digital demon, lore hunter. At least she stayed inside a dating sim.' },
+        { keys: ['asdf', 'qwerty', '1234', 'aaaa'], msg: '> Panicking already? Save the keyboard mashing for when the shutter drops.' },
+        { keys: ['who are you', 'narrator', 'arg', 'steam'], msg: '> Just the guy keeping the lights on until the real shift starts. Wishlisting won\'t save you.' },
+        { keys: ['help', 'exit', 'quit', 'leave', 'run'], msg: '> Main shutter is offline. You\'re clocked in until 06:00 AM—or until it finds you.' },
+        { keys: ['time', 'clock', '02:10'], msg: `> Check your own clock. Playing around at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} is how people go missing.` }
+      ];
+
+      const hit = easterEggs.find(e => e.keys.some(k => raw.includes(k)));
+      if (hit) {
+        output.innerHTML = `<span style="color:#ff3b3b;">${hit.msg}</span>`;
+        return;
       }
+
+      if (raw.includes('look down')) {
+        window.lookDownCount = (window.lookDownCount || 0) + 1;
+        if (window.lookDownCount === 1) {
+          output.innerHTML = '<span style="color:#ff3b3b;">&gt; I literally just told you not to.</span>';
+        } else {
+          const flash = document.getElementById('flashScreen');
+          flash.textContent = 'IT SEES YOU';
+          flash.style.display = 'flex';
+          setTimeout(() => { flash.style.display = 'none'; flash.textContent = 'GET AWAY THEY CAN SEE YOU'; }, 120);
+          output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; NOW IT KNOWS WHERE YOU ARE STANDING.</span>';
+        }
+        return;
+      }
+
     }
   </script>
 </body>
