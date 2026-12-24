@@ -134,59 +134,7 @@
       <div id="searchOutput"></div>
     </div>
   </div>
-  <script>
-    function startLaunch() {
-      const modal = document.getElementById('loadingModal');
-      const flash = document.getElementById('flashScreen');
-      const intranet = document.getElementById('intranetScreen');
-      modal.style.display = 'flex';
-      setTimeout(() => {
-        modal.style.display = 'none';
-        flash.style.display = 'flex';
-        setTimeout(() => { flash.style.display = 'none'; intranet.style.display = 'flex'; }, 90);
-      }, 2000);
-    }    function runSearch() {
-      const input = document.getElementById('searchInput');
-      const output = document.getElementById('searchOutput');
-      const raw = input.value.trim().toLowerCase();
-      if (!raw) return;
-
-      const cheatWords = ['cheat', 'codes', 'walkthrough', 'strategy guide', 'how to beat', 'spoilers'];
-      const chatWords = ['chat help', 'twitch', 'stream', 'youtube', 'kick', 'discord', 'tiktok', 'what do i do'];
-
-      if (cheatWords.some(w => raw.includes(w))) {
-        input.disabled = true; input.value = ''; output.innerHTML = 'Triangulating signal...';
-        setTimeout(() => {
-          input.value = 'i know you tried to cheat';
-          output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; WING TRIANGULATION PINGED. STOP LOOKING FOR SHORTCUTS.</span>';
-          setTimeout(() => { input.disabled = false; }, 1500);
-        }, 700);
-        return;
-      }
-
-      if (chatWords.some(w => raw.includes(w))) {
-        input.value = '';
-        output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; asking your chat won\'t save you. they aren\'t in here with it.</span>';
-        return;
-      }
-
-      if (raw.includes('food court') || raw.includes('pit')) {
-        output.innerHTML = '&gt; FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
-      } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
-        output.innerHTML = '&gt; ERROR: Local directory empty. External leak detected: <a href="ARCHIVE/INCIDENT_LOGS/nocheating.txt" target="_blank" style="color:#76ff03; text-decoration:underline;">[OPEN ARCHIVE/INCIDENT_LOGS]</a>';
-      } else if (raw.includes('mask') || raw.includes('gas') || raw.includes('uniform') || raw.includes('hoodie')) {
-        output.innerHTML = '&gt; WARNING: Black industrial gas mask mandatory. Note found on wall: "DON\'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
-      } else if (raw.includes('revolver') || raw.includes('gun') || raw.includes('weapon') || raw.includes('ammo')) {
-        output.innerHTML = '&gt; [ARMORY MANIFEST]: Standard-issue .38 revolvers assigned to third-shift perimeter guards. Current ammunition stock: 0 rounds.';
-      } else if (raw.includes('keypad') || raw.includes('pin') || raw.includes('yellow') || raw.includes('override')) {
-        output.innerHTML = '&gt; [SECURITY NOTE]: Recovered sticky note from Maintenance Perimeter: "IT LEARNED THE KEYPAD. Door Yellow-04 reset to 0419."'
-      } else if (raw.includes('monster') || raw.includes('creature') || raw.includes('entity') || raw.includes('subject')) {
-        output.innerHTML = '<span style="color:#ff3b3b;">&gt; i\'m... still... typing... [AUDIO LOG CORRUPTED: Muffled respirator breathing followed by rhythmic tapping on a stolen glass screen.]</span>';
-      } else if (raw.includes('battery') || raw.includes('charger') || raw.includes('phone') || raw.includes('flashlight') || raw.includes('dead zone')) {
-        output.innerHTML = '&gt; [MAINTENANCE MEMO]: Concrete tunnels jam all radio/VoIP signals. Keep portable chargers above 15% to prevent beam flicker.';
-          } else {
-        output.innerHTML = `&gt; 0 results found for "${raw}". Try searching: food court, mask, or incident logs.`;
-           const easterEggs = [
+        const easterEggs = [
         { keys: ['drywall', 'paint', 'forklift'], msg: '> Oh, so you actually wanted to watch paint dry? Too bad. Focus on the terminal.' },
         { keys: ['giffany', 'bill', 'cipher'], msg: '> Wrong digital demon, lore hunter. At least she stayed inside a dating sim.' },
         { keys: ['asdf', 'qwerty', '1234', 'aaaa'], msg: '> Panicking already? Save the keyboard mashing for when the shutter drops.' },
@@ -214,11 +162,3 @@
         }
         return;
       }
-
-    }
-  </script>
-</body>
-</html>
-
-      
-    
