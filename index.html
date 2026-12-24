@@ -147,6 +147,42 @@
       }, 2000);
     }
     function runSearch() {
+     // Extra GDD Entries to Drop Into Your Existing Search Array
+const NEW_GDD_ENTRIES = [
+  {
+    keywords: ["youtube", "kick", "discord", "tiktok", "what do i do"],
+    text: "asking your chat won’t save you. they aren’t in here with it."
+  },
+  {
+    keywords: ["strategy guide", "walkthrough", "how to beat", "cheat", "codes", "spoilers"],
+    text: "i know you tried to cheat."
+  },
+  {
+    keywords: ["revolver", "gun", "weapon", "ammo", "guard"],
+    text: "[ARMORY MANIFEST] — Standard-issue .38 revolvers assigned to third-shift perimeter guards. Current ammunition stock: 0 rounds."
+  },
+  {
+    keywords: ["mask", "uniform", "hoodie", "hazmat"],
+    text: "[HAZMAT PROTOCOL] — Industrial respirator masks mandatory. (Margin scribble: DON'T WEAR THE MASK. IT HATES THE UNIFORM.)"
+  },
+  {
+    keywords: ["keypad", "pin", "sticky note", "yellow door"],
+    text: "[SECURITY NOTE] — Recovered sticky note from Maintenance Perimeter: 'IT LEARNED THE KEYPAD. Door Yellow-04 reset to 7391.'"
+  },
+  {
+    keywords: ["7391"],
+    text: "[YELLOW SECURITY DOOR 04 — UNLOCKED] — You’re clever. Watch your battery, stay out of concrete dead zones, and don't trust your teammates' flashlights. // STILL TYPING…"
+  },
+  {
+    keywords: ["monster", "creature", "entity", "subject", "experiment"],
+    text: "i'm... still... typing... [AUDIO LOG CORRUPTED: Muffled respirator breathing followed by rhythmic tapping on a stolen glass screen.]"
+  },
+  {
+    keywords: ["battery", "charger", "phone", "flashlight", "dead zone"],
+    text: "[MAINTENANCE MEMO] — Concrete tunnels jam all radio/VoIP signals. Keep portable chargers above 15% to prevent beam flicker."
+  }
+];
+
       const input = document.getElementById('searchInput');
       const output = document.getElementById('searchOutput');
       const raw = input.value.trim().toLowerCase();
