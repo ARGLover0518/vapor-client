@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GARAGE EXIT — SHUTTER OVERRIDE</title>
+<title>GARAGE EXIT — TEAL SHUTTER OVERRIDE</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -34,8 +34,6 @@
     padding: 15px; font-size: 20px; font-family: inherit; font-weight: bold; cursor: pointer;
   }
   button:hover { background: #26c6da; color: #000; }
-
-  /* DEATH / TRAP SCREEN */
   #deathScreen {
     display: none; max-width: 560px; border: 2px solid #ff3b3b;
     background: #140303; color: #ffcccc; padding: 28px; line-height: 1.6;
@@ -44,8 +42,6 @@
     margin-top: 18px; background: #ff3b3b; color: #000; border: none;
     padding: 10px 22px; font-size: 14px; cursor: pointer;
   }
-
-  /* SQUAD INCIDENT REPORT (VICTORY FINALE) */
   #reportScreen {
     display: none; max-width: 640px; border: 2px solid #76ff03;
     background: #071209; color: #d4ffd6; padding: 28px; text-align: left; line-height: 1.6;
@@ -63,8 +59,6 @@
 </style>
 </head>
 <body>
-
-  <!-- ACT RUN KEYPAD -->
   <div id="runPhase">
     <div class="alert-banner">⚠ ACT RUN: CLAWS SNAPPED — ENTITY IN PURSUIT ⚠</div>
     <div class="timer" id="countdown">00:30</div>
@@ -79,16 +73,12 @@
       </div>
     </div>
   </div>
-
-  <!-- DEATH / MIMIC TRAP SCREEN -->
   <div id="deathScreen">
     <h2 style="color:#ff3b3b; margin-bottom:12px;">[SIGNAL TERMINATED]</h2>
     <p id="deathReason">You hesitated at the shutter. Heavy footsteps echoed down the loading bay before the lights cut out.</p>
     <p style="margin-top:12px; color:#ff8a80; font-style:italic;">Narrator: "No, no, no, that's not what happened. Okay, I guess let's rewind so you don't embarrass yourself in front of your friends."</p>
     <button class="retry-btn" onclick="location.reload()">TRY SPRINT AGAIN</button>
   </div>
-
-  <!-- POST-MATCH SQUAD INCIDENT REPORT -->
   <div id="reportScreen">
     <div class="report-header">
       <strong style="color:#76ff03; font-size:16px;">[SQUAD INCIDENT REPORT — SURVIVED]</strong>
@@ -108,8 +98,6 @@
       <a href="index.html" style="color:#76ff03; font-size:13px;">[RETURN TO VAPOR™ CLIENT]</a>
     </div>
   </div>
-
-  <!-- FAKE VAPOR ACHIEVEMENT TOAST -->
   <div class="vapor-toast" id="achievementToast">
     <div style="font-size:26px;">🏆</div>
     <div>
@@ -118,12 +106,10 @@
       <div style="font-size:11px; opacity:0.8;">Didn't fall for the Food Court pit lure.</div>
     </div>
   </div>
-
   <script>
     let code = "";
     let timeLeft = 30;
     let escaped = false;
-
     const timerInterval = setInterval(() => {
       if (escaped) return;
       timeLeft--;
@@ -133,16 +119,9 @@
         triggerDeath("TIME EXPIRED. The shutter stayed locked while something tapped on your glass mask from behind.");
       }
     }, 1000);
-
-    function press(n) {
-      if (code.length < 4) { code += n; update(); }
-    }
-    function clearPin() {
-      code = ""; update();
-    }
-    function update() {
-      document.getElementById('display').innerText = code.padEnd(4, '-');
-    }
+    function press(n) { if (code.length < 4) { code += n; update(); } }
+    function clearPin() { code = ""; update(); }
+    function update() { document.getElementById('display').innerText = code.padEnd(4, '-'); }
     function triggerDeath(msg) {
       document.getElementById('runPhase').style.display = 'none';
       document.getElementById('deathReason').innerText = msg;
@@ -151,12 +130,11 @@
     function checkPin() {
       if (code === "8824") {
         escaped = true;
+        localStorage.setItem('escapedMall', 'true');
         clearInterval(timerInterval);
         document.getElementById('runPhase').style.display = 'none';
         document.getElementById('reportScreen').style.display = 'block';
-        setTimeout(() => {
-          document.getElementById('achievementToast').style.display = 'flex';
-        }, 800);
+        setTimeout(() => { document.getElementById('achievementToast').style.display = 'flex'; }, 800);
       } else if (code === "6612") {
         escaped = true;
         clearInterval(timerInterval);
@@ -165,60 +143,7 @@
         document.getElementById('display').innerText = "ERR!";
         code = "";
         setTimeout(update, 600);
-      }if (code === "8824") {
-  escaped = true;
-  localStorage.setItem('escapedMall', 'true');
-  clearInterval(timerInterval);
-    if (localStorage.getItem('escapedMall') === 'true') {
-      document.title = 'STILL TYPING…';
-      document.body.innerHTML = `
-        <div id="hijackScreen" style="background:#030303; color:#ff3b3b; font-family:'Courier New',monospace; height:100vh; width:100vw; display:flex; flex-direction:column; justify-content:center; padding:32px; line-height:1.8;">
-          <div style="max-width:620px; margin:0 auto; border:1px solid #ff3b3b; padding:28px; background:#0a0202;">
-            <div style="font-size:12px; color:#888; margin-bottom:12px;">[VAPOR™ OVERLAY COMPROMISED // STILL TYPING…]</div>
-            <div style="font-size:18px; font-weight:bold; margin-bottom:14px;">TARGET LOCKED — DEVICE SIGNAL HIJACKED</div>
-            <div id="liveClock" style="font-size:14px; color:#ffcccc;">&gt; LOCAL TIME: --:--:--</div>
-            <div id="screenRes" style="font-size:14px; color:#ffcccc;">&gt; DISPLAY RESOLUTION: ${window.screen.width}x${window.screen.height}</div>
-            <div id="battInfo" style="font-size:14px; color:#ffcccc;">&gt; BATTERY TELEMETRY: SCANNING...</div>
-            <div style="font-size:14px; color:#ff3b3b; margin-top:14px; font-weight:bold;">&gt; STOP ALT-TABBING. I CAN SEE YOUR SCREEN.</div>
-            <div id="tabWarning" style="margin-top:14px; font-size:14px; color:#76ff03;"></div>
-          </div>
-        </div>
-      `;
-
-      // Update their real local clock every second
-      setInterval(() => {
-        const now = new Date();
-        document.getElementById('liveClock').innerText = '> LOCAL TIME: ' + now.toLocaleTimeString();
-      }, 1000);
-
-      // Read real battery percentage if supported by their browser
-      if (navigator.getBattery) {
-        navigator.getBattery().then(b => {
-          const pct = Math.round(b.level * 100);
-          document.getElementById('battInfo').innerText = '> DEVICE BATTERY: ' + pct + '% (-4% GPS PING SPIKE)';
-        });
-      } else {
-        document.getElementById('battInfo').innerText = '> DEVICE BATTERY: SIGNAL DRAINING (-4% GPS PING SPIKE)';
       }
-      let tabStrikes = 0;
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          document.title = 'COME BACK';
-        } else {
-          document.title = 'STILL TYPING…';
-          tabStrikes++;
-          const warn = document.getElementById('tabWarning');
-          if (tabStrikes === 1) {
-            warn.innerHTML = '&gt; NICE TRY. I JUST TOLD YOU NOT TO TAB OUT. (STRIKE 1/3)';
-          } else if (tabStrikes === 2) {
-            warn.innerHTML = '&gt; NO CHEATING! TAB OUT AGAIN AND IT\'S GAME OVER. (STRIKE 2/3)';
-          } else {
-            warn.innerHTML = '<span style="color:#ff3b3b; font-weight:bold;">&gt; SIGNAL TERMINATED. YOU MADE THEM ALL PAY THE PRICE. (STRIKE 3/3)</span>';
-          }
-        }
-      });
-    }
-
     }
   </script>
 </body>
