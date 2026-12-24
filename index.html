@@ -145,50 +145,15 @@
         flash.style.display = 'flex';
         setTimeout(() => { flash.style.display = 'none'; intranet.style.display = 'flex'; }, 90);
       }, 2000);
-    }
-    function runSearch() {
-     // Extra GDD Entries to Drop Into Your Existing Search Array
-const NEW_GDD_ENTRIES = [
-  {
-    keywords: ["youtube", "kick", "discord", "tiktok", "what do i do"],
-    text: "asking your chat won’t save you. they aren’t in here with it."
-  },
-  {
-    keywords: ["strategy guide", "walkthrough", "how to beat", "cheat", "codes", "spoilers"],
-    text: "i know you tried to cheat."
-  },
-  {
-    keywords: ["revolver", "gun", "weapon", "ammo", "guard"],
-    text: "[ARMORY MANIFEST] — Standard-issue .38 revolvers assigned to third-shift perimeter guards. Current ammunition stock: 0 rounds."
-  },
-  {
-    keywords: ["mask", "uniform", "hoodie", "hazmat"],
-    text: "[HAZMAT PROTOCOL] — Industrial respirator masks mandatory. (Margin scribble: DON'T WEAR THE MASK. IT HATES THE UNIFORM.)"
-  },
-  {
-    keywords: ["keypad", "pin", "sticky note", "yellow door"],
-    text: "[SECURITY NOTE] — Recovered sticky note from Maintenance Perimeter: 'IT LEARNED THE KEYPAD. Door Yellow-04 reset to 7391.'"
-  },
-  {
-    keywords: ["7391"],
-    text: "[YELLOW SECURITY DOOR 04 — UNLOCKED] — You’re clever. Watch your battery, stay out of concrete dead zones, and don't trust your teammates' flashlights. // STILL TYPING…"
-  },
-  {
-    keywords: ["monster", "creature", "entity", "subject", "experiment"],
-    text: "i'm... still... typing... [AUDIO LOG CORRUPTED: Muffled respirator breathing followed by rhythmic tapping on a stolen glass screen.]"
-  },
-  {
-    keywords: ["battery", "charger", "phone", "flashlight", "dead zone"],
-    text: "[MAINTENANCE MEMO] — Concrete tunnels jam all radio/VoIP signals. Keep portable chargers above 15% to prevent beam flicker."
-  }
-];
-
+    }    function runSearch() {
       const input = document.getElementById('searchInput');
       const output = document.getElementById('searchOutput');
       const raw = input.value.trim().toLowerCase();
       if (!raw) return;
-      const cheatWords = ['cheat', 'codes', 'walkthrough', 'strategy guide', 'how to beat', 'pin'];
-      const chatWords = ['chat help', 'twitch', 'stream', 'what do i do'];
+
+      const cheatWords = ['cheat', 'codes', 'walkthrough', 'strategy guide', 'how to beat', 'spoilers'];
+      const chatWords = ['chat help', 'twitch', 'stream', 'youtube', 'kick', 'discord', 'tiktok', 'what do i do'];
+
       if (cheatWords.some(w => raw.includes(w))) {
         input.disabled = true; input.value = ''; output.innerHTML = 'Triangulating signal...';
         setTimeout(() => {
@@ -198,22 +163,30 @@ const NEW_GDD_ENTRIES = [
         }, 700);
         return;
       }
+
       if (chatWords.some(w => raw.includes(w))) {
         input.value = '';
-        output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; asking your chat won\'t save you. they\'re not trapped in here with it.</span>';
+        output.innerHTML = '<span style="color:#ff3b3b;font-weight:bold;">&gt; asking your chat won\'t save you. they aren\'t in here with it.</span>';
         return;
       }
+
       if (raw.includes('food court') || raw.includes('pit')) {
         output.innerHTML = '&gt; FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
       } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
         output.innerHTML = '&gt; ERROR: Local directory empty. External leak detected: <a href="ARCHIVE/INCIDENT_LOGS/nocheating.txt" target="_blank" style="color:#76ff03; text-decoration:underline;">[OPEN ARCHIVE/INCIDENT_LOGS]</a>';
-      } else if (raw.includes('mask') || raw.includes('gas')) {
+      } else if (raw.includes('mask') || raw.includes('gas') || raw.includes('uniform') || raw.includes('hoodie')) {
         output.innerHTML = '&gt; WARNING: Black industrial gas mask mandatory. Note found on wall: "DON\'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
+      } else if (raw.includes('revolver') || raw.includes('gun') || raw.includes('weapon') || raw.includes('ammo')) {
+        output.innerHTML = '&gt; [ARMORY MANIFEST]: Standard-issue .38 revolvers assigned to third-shift perimeter guards. Current ammunition stock: 0 rounds.';
+      } else if (raw.includes('keypad') || raw.includes('pin') || raw.includes('yellow') || raw.includes('override')) {
+        output.innerHTML = '&gt; [SECURITY NOTE]: Recovered sticky note from Maintenance Perimeter: "IT LEARNED THE KEYPAD. Door Yellow-04 reset to 0419."';
+      } else if (raw.includes('0419')) {
+        output.innerHTML = '<span style="color:#76ff03;font-weight:bold;">&gt; [YELLOW SECURITY DOOR 04 — UNLOCKED]: You\'re clever. Watch your battery, stay out of concrete dead zones, and don\'t trust your teammates\' flashlights. // STILL TYPING…</span>';
+      } else if (raw.includes('monster') || raw.includes('creature') || raw.includes('entity') || raw.includes('subject')) {
+        output.innerHTML = '<span style="color:#ff3b3b;">&gt; i\'m... still... typing... [AUDIO LOG CORRUPTED: Muffled respirator breathing followed by rhythmic tapping on a stolen glass screen.]</span>';
+      } else if (raw.includes('battery') || raw.includes('charger') || raw.includes('phone') || raw.includes('flashlight') || raw.includes('dead zone')) {
+        output.innerHTML = '&gt; [MAINTENANCE MEMO]: Concrete tunnels jam all radio/VoIP signals. Keep portable chargers above 15% to prevent beam flicker.';
       } else {
         output.innerHTML = `&gt; 0 results found for "${raw}". Try searching: food court, mask, or incident logs.`;
       }
     }
-  </script>
-</body>
-</html>
-
