@@ -5,5 +5,4 @@ I knew you guys were smart enough.
 Since you're already snooping through the source files, go try your luck at the Yellow Security Door:
 https://arglover0518.github.io/vapor-client/d(FIGUREITOUTYOURSELF).html
 
-Someone left a sticky note on the Food Court breaker box:
-"IT LEARNED THE KEYPAD — CODE: 0419"
+The code was back there; if you missed it, shame on you. An ARG isn’t just brute-forcing and speedrunning.
