@@ -134,7 +134,6 @@
       <div id="searchOutput"></div>
     </div>
   </div>
-  <!-- CLUE #1: Check the repository files for ARCHIVE/INCIDENT_LOGS -->
   <script>
     function startLaunch() {
       const modal = document.getElementById('loadingModal');
@@ -170,10 +169,8 @@
       }
       if (raw.includes('food court') || raw.includes('pit')) {
         output.innerHTML = '&gt; FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
-} else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
-  output.innerHTML = '&gt; ERROR: Local directory empty. External leak detected: <a href="ARCHIVE/INCIDENT_LOGS/nocheating.txt" target="_blank" style="color:#76ff03; text-decoration:underline;">[OPEN ARCHIVE/INCIDENT_LOGS]</a>';
-}
-
+      } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
+        output.innerHTML = '&gt; ERROR: Local directory empty. External leak detected: <a href="ARCHIVE/INCIDENT_LOGS/nocheating.txt" target="_blank" style="color:#76ff03; text-decoration:underline;">[OPEN ARCHIVE/INCIDENT_LOGS]</a>';
       } else if (raw.includes('mask') || raw.includes('gas')) {
         output.innerHTML = '&gt; WARNING: Black industrial gas mask mandatory. Note found on wall: "DON\'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
       } else {
@@ -183,3 +180,4 @@
   </script>
 </body>
 </html>
+
