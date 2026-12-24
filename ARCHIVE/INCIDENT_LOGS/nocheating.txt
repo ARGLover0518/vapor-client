@@ -1,8 +1,19 @@
+[INCIDENT LOG #04 — 02:09:41 AM // SECTOR: YELLOW PERIMETER]
+STATUS: BREACH CONTAINMENT FAILED
+PERSONNEL ON SHIFT: 3 (UNACCOUNTED)
 
-Like moths to a flame.
+02:04 AM — Motion sensor tripped at Food Court sub-pit.
+02:06 AM — Guard #2 reported footsteps mimicking his own cadence behind him.
+02:08 AM — Guard #2 radioed: "Don't let anyone in. Even if it sounds like me. Even if it's wearing my mask."
+02:09 AM — [TRANSMISSION CUT — WET IMPACT SOUND FOLLOWED BY 14 SECONDS OF RAPID KEYPAD BEEPING]
+02:10 AM — Main shutter forced offline from inside.
+
+------------------------------------------------------------
+
+...Like moths to a flame.
 
 I knew you guys were smart enough.
-Since you're already snooping through the source files, go try your luck at the Yellow Security Door:
+Since you're already snooping through the source files, go try your luck at the Yellow Perimeter:
 https://arglover0518.github.io/vapor-client/d(FIGUREITOUTYOURSELF).html
 
 The code was back there; if you missed it, shame on you. An ARG isn’t just brute-forcing and speedrunning.
