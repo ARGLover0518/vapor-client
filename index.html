@@ -170,8 +170,9 @@
       }
       if (raw.includes('food court') || raw.includes('pit')) {
         output.innerHTML = '&gt; FOOD COURT (FC): Central hub. Cordoned maintenance pit sealed under Order #404. Do not look down.';
-      } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
-        output.innerHTML = '&gt; ERROR: Local directory /ARCHIVE/INCIDENT_LOGS is empty. Check external source repository.';
+          } else if (raw.includes('archive') || raw.includes('incident') || raw.includes('log')) {
+        output.innerHTML = '&gt; ERROR: Local directory empty. External leak detected: <a href="https://github.com" target="_blank" style="color:#76ff03;">[OPEN EXTERNAL REPOSITORY]</a>';
+
       } else if (raw.includes('mask') || raw.includes('gas')) {
         output.innerHTML = '&gt; WARNING: Black industrial gas mask mandatory. Note found on wall: "DON\'T WEAR THE MASK — IT REMEMBERS THE UNIFORM."';
       } else {
