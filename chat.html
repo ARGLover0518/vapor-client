@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECOVERED DEVICE — GROUP TEXT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #050505; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px;
+  }
+  .phone-frame {
+    width: 100%; max-width: 400px; background: #111315; border: 3px solid #2c3035;
+    border-radius: 28px; overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.9);
+    position: relative; animation: lowBattFlicker 6s infinite;
+  }
+  /* Cracked screen line overlay */
+  .crack-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 5;
+    background: linear-gradient(115deg, transparent 48%, rgba(255,255,255,0.12) 48.5%, transparent 49%),
+                linear-gradient(25deg, transparent 62%, rgba(255,255,255,0.08) 62.3%, transparent 63%);
+  }
+  @keyframes lowBattFlicker {
+    0%, 94%, 96%, 100% { opacity: 0.85; }
+    95% { opacity: 0.55; }
+  }
+  .status-bar {
+    background: #0a0b0c; padding: 10px 18px; display: flex; justify-content: space-between;
+    font-size: 12px; font-family: 'Courier New', monospace; color: #ff3b3b; border-bottom: 1px solid #222;
+  }
+  .chat-header {
+    background: #181b1e; padding: 14px 18px; border-bottom: 1px solid #282c30;
+  }
+  .chat-header h2 { font-size: 15px; color: #fff; }
+  .chat-header span { font-size: 11px; color: #888; }
+  .messages {
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    max-height: 430px; overflow-y: auto; font-size: 13.5px;
+  }
+  .msg {
+    max-width: 82%; padding: 10px 14px; border-radius: 14px; line-height: 1.45;
+  }
+  .sender {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; display: block;
+  }
+  .marcus { background: #1e242b; align-self: flex-start; border-bottom-left-radius: 2px; }
+  .marcus .sender { color: #4fc3f7; }
+  .devon { background: #1d2b22; align-self: flex-start; border-bottom-left-radius: 2px; }
+  .devon .sender { color: #81c784; }
+  .elena { background: #263238; align-self: flex-end; border-bottom-right-radius: 2px; }
+  .elena .sender { color: #ffb74d; }
+  .sys-note {
+    text-align: center; font-size: 11px; font-family: 'Courier New', monospace;
+    color: #ff5252; margin: 4px 0;
+  }
+  .puzzle-box {
+    background: #0d0f10; border-top: 1px solid #282c30; padding: 16px; text-align: center;
+  }
+  .puzzle-box p { font-size: 12px; color: #bbb; margin-bottom: 10px; font-family: 'Courier New', monospace; }
+  .btn-row { display: flex; gap: 8px; justify-content: center; }
+  .choice-btn {
+    background: #1e2226; color: #fff; border: 1px solid #444; padding: 8px 14px;
+    border-radius: 6px; font-family: 'Courier New', monospace; font-size: 12px; cursor: pointer;
+  }
+  .choice-btn:hover { border-color: #76ff03; color: #76ff03; }
+  #resultBox { margin-top: 12px; font-size: 12.5px; font-family: 'Courier New', monospace; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <div class="crack-overlay"></div>
+    <div class="status-bar">
+      <span>NO SIGNAL (DEAD ZONE)</span>
+      <span>BATTERY: 14% [LOW]</span>
+    </div>
+
+    <div class="chat-header">
+      <h2>SHIFT CREW #04 (3)</h2>
+      <span>Encrypted Intranet Relay — 02:18 AM</span>
+    </div>
+
+    <div class="messages">
+      <div class="msg devon">
+        <span class="sender">DEVON</span>
+        Guys my mic is completely jammed in this concrete tunnel. Can anyone hear me??
+      </div>
+      <div class="msg elena">
+        <span class="sender">ELENA</span>
+        No, voice comms are dead down here. Keep texting. Did anyone find the Garage Shutter override PIN?
+      </div>
+      <div class="msg marcus">
+        <span class="sender">MARCUS</span>
+        I'm by the East Wing security office! Found the clipboard—the real shutter code is 8824. Hold on, I hear heavy footsteps outside the glass...
+      </div>
+      <div class="sys-note">[02:19 AM — GLASS SHATTER DETECTED: EAST WING]</div>
+      <div class="sys-note">[02:20 AM — GPS PING SPIKE (-4% BATTERY)]</div>
+      <div class="msg devon">
+        <span class="sender">DEVON</span>
+        Marcus?? Are you okay? Should we meet at the Garage Shutter with 8824?
+      </div>
+      <div class="msg marcus">
+        <span class="sender">MARCUS</span>
+        no... wrong code. come to... food court pit. bring flashlight. code is 6612. come alone.
+      </div>
+      <div class="msg elena">
+        <span class="sender">ELENA</span>
+        Wait why are you typing like that? And why would the shutter code be in the pit??
+      </div>
+      <div class="msg marcus">
+        <span class="sender">MARCUS</span>
+        i am... technician. mask on. come to food court... now.
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <p>&gt; SECURITY AUDIT: Whose device has been hijacked by the entity?</p>
+      <div class="btn-row">
+        <button class="choice-btn" onclick="verify('DEVON')">DEVON</button>
+        <button class="choice-btn" onclick="verify('MARCUS')">MARCUS</button>
+        <button class="choice-btn" onclick="verify('ELENA')">ELENA</button>
+      </div>
+      <div id="resultBox"></div>
+    </div>
+  </div>
+
+  <script>
+    function verify(name) {
+      const box = document.getElementById('resultBox');
+      if (name === 'MARCUS') {
+        box.innerHTML = '<span style="color:#76ff03;">&gt; CONFIRMED. Entity mimicked MARCUS after East Wing breach.<br>&gt; TRUE GARAGE SHUTTER PIN: <strong>8824</strong><br>&gt; <a href="escape.html" style="color:#76ff03; text-decoration:underline;">[PROCEED TO GARAGE SHUTTER — escape.html]</a></span>';
+      } else {
+        box.innerHTML = '<span style="color:#ff3b3b;">&gt; INCORRECT. Check message timestamps and typing patterns after the glass shatter.</span>';
+      }
+    }
+  </script>
+</body>
+</html>
